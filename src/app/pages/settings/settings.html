@@ -1,0 +1,81 @@
+<section class="page">
+  <header class="page-head">
+    <div>
+      <p class="eyebrow">Школьный органайзер</p>
+      <h1>Настройки</h1>
+    </div>
+  </header>
+
+  <article class="card">
+    <h2 class="card__title">Профиль</h2>
+    @if (telegramUser(); as tg) {
+      <p class="hint">Telegram: {{ tg.full }} {{ tg.username }}</p>
+    } @else {
+      <p class="hint">Приложение открыто вне Telegram — данные хранятся в этом браузере.</p>
+    }
+
+    <label class="field">
+      <span class="field__label">Как тебя зовут</span>
+      <input
+        type="text"
+        placeholder="Абдурахмон"
+        maxlength="40"
+        [value]="name()"
+        (input)="onName($event)"
+      />
+    </label>
+
+    <label class="field">
+      <span class="field__label">Класс</span>
+      <input
+        type="text"
+        placeholder="9 класс"
+        maxlength="20"
+        [value]="grade()"
+        (input)="onGrade($event)"
+      />
+    </label>
+
+    <div class="row">
+      <button type="button" class="btn btn--primary" (click)="saveProfile()">Сохранить</button>
+      @if (saved()) {
+        <span class="saved">Сохранено</span>
+      }
+    </div>
+  </article>
+
+  <article class="card">
+    <h2 class="card__title">Хранение данных</h2>
+    <p class="hint">
+      @if (telegram.cloudAvailable) {
+        Расписание, задания и профиль сохраняются в Telegram CloudStorage и доступны с любого
+        устройства.
+      } @else {
+        Расписание, задания и профиль сохраняются в localStorage браузера. Внутри Telegram они
+        синхронизируются через CloudStorage.
+      }
+    </p>
+  </article>
+
+  <article class="card">
+    <h2 class="card__title">Сброс</h2>
+    <div class="stack">
+      <button type="button" class="btn btn--ghost btn--full" (click)="resetSchedule()">
+        Вернуть демо-расписание
+      </button>
+      <button type="button" class="btn btn--danger btn--full" (click)="clearAll()">
+        Очистить все данные
+      </button>
+    </div>
+  </article>
+
+  <article class="card">
+    <h2 class="card__title">О приложении</h2>
+    <p class="hint">
+      «Школьный органайзер» — учебный Telegram Mini App: расписание уроков, звонки и домашние
+      задания в одном месте.
+    </p>
+    <p class="hint">Angular 22 · Signals · Telegram WebApp SDK · GitHub Pages</p>
+    <p class="hint">Код проекта: https://github.com/abdurahmon-ai/school-organizer</p>
+  </article>
+</section>

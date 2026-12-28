@@ -1,0 +1,166 @@
+.hello h1 {
+  margin-top: 4px;
+  font-size: 26px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 12px 6px;
+  border-radius: 14px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  text-align: center;
+}
+
+.stat strong {
+  font-size: 20px;
+  line-height: 1.1;
+}
+
+.stat span {
+  font-size: 11px;
+  color: var(--hint);
+}
+
+.stat--danger strong {
+  color: var(--danger);
+}
+
+.stat--ok strong {
+  color: var(--success);
+}
+
+.lesson-list,
+.hw-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.lesson {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.lesson:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.lesson__num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.lesson__info {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  flex: 1;
+  min-width: 0;
+}
+
+.lesson__info strong {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.lesson__time {
+  flex: none;
+  font-size: 12px;
+  color: var(--hint);
+  font-variant-numeric: tabular-nums;
+}
+
+.hw {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.hw:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.hw__check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  border: 1.5px solid var(--line-strong);
+  background: transparent;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.hw__check:hover {
+  border-color: var(--accent);
+}
+
+.hw__body {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  flex: 1;
+  min-width: 0;
+}
+
+.hw__subject {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+}
+
+.hw__title {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.hw__due {
+  flex: none;
+  font-size: 12px;
+  color: var(--hint);
+}
+
+.hw--overdue .hw__due,
+.hw__due--overdue {
+  color: var(--danger);
+  font-weight: 600;
+}

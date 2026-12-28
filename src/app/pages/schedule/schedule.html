@@ -1,0 +1,95 @@
+<section class="page">
+  <header class="page-head">
+    <div>
+      <p class="eyebrow">Школьный органайзер</p>
+      <h1>Расписание</h1>
+    </div>
+    <button type="button" class="btn btn--primary" (click)="toggleForm()">
+      {{ formOpen() ? 'Отмена' : '+ Урок' }}
+    </button>
+  </header>
+
+  <div class="days" role="tablist" aria-label="День недели">
+    @for (day of days; track day) {
+      <button
+        type="button"
+        class="day-chip"
+        role="tab"
+        [attr.aria-selected]="selectedDay() === day"
+        [class.day-chip--active]="selectedDay() === day"
+        (click)="selectDay(day)"
+      >
+        {{ dayShort[day] }}
+      </button>
+    }
+  </div>
+
+  <h2 class="day-title">{{ dayName() }}</h2>
+
+  @if (formOpen()) {
+    <form class="card add-form" (submit)="$event.preventDefault(); addLesson()">
+      <h3>Новый урок · {{ dayName() }}</h3>
+
+      <label class="field">
+        <span class="field__label">Предмет</span>
+        <select [value]="newSubject()" (change)="onSubject($event)">
+          @for (subject of subjects; track subject) {
+            <option [value]="subject">{{ subject }}</option>
+          }
+        </select>
+      </label>
+
+      <div class="field-row">
+        <label class="field">
+          <span class="field__label">Урок</span>
+          <select [value]="newSlot()" (change)="onSlot($event)">
+            @for (bell of bells; track bell.slot) {
+              <option [value]="bell.slot">{{ bell.slot }} · {{ bell.start }}–{{ bell.end }}</option>
+            }
+          </select>
+        </label>
+
+        <label class="field">
+          <span class="field__label">Кабинет</span>
+          <input
+            type="text"
+            placeholder="201"
+            maxlength="20"
+            [value]="newRoom()"
+            (input)="onRoom($event)"
+          />
+        </label>
+      </div>
+
+      <button type="submit" class="btn btn--primary btn--full">Добавить урок</button>
+    </form>
+  }
+
+  @if (dayLessons().length) {
+    <ul class="card lesson-list">
+      @for (lesson of dayLessons(); track lesson.id) {
+        <li class="lesson">
+          <span class="lesson__num">{{ lesson.slot }}</span>
+          <div class="lesson__info">
+            <strong>{{ lesson.subject }}</strong>
+            <span class="hint">
+              {{ lesson.bell.start }}–{{ lesson.bell.end }}@if (lesson.room) { · каб. {{ lesson.room }} }
+            </span>
+          </div>
+          <button
+            type="button"
+            class="icon-btn icon-btn--danger"
+            [attr.aria-label]="'Удалить урок ' + lesson.subject"
+            (click)="removeLesson(lesson.id, lesson.subject)"
+          >
+            &#10005;
+          </button>
+        </li>
+      }
+    </ul>
+  } @else {
+    <div class="card empty-card">
+      <p class="empty">{{ dayName() }}: уроков пока нет — добавь первый.</p>
+    </div>
+  }
+</section>

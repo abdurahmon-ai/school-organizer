@@ -1,0 +1,72 @@
+<div class="overlay" (click)="closed.emit()">
+  <section
+    class="dialog"
+    role="dialog"
+    aria-modal="true"
+    [attr.aria-label]="isEditing() ? 'Редактирование задания' : 'Новое задание'"
+    (click)="$event.stopPropagation()"
+  >
+    <header class="dialog__header">
+      <div>
+        <p class="eyebrow">{{ isEditing() ? 'Редактирование' : 'Новое задание' }}</p>
+        <h2>{{ isEditing() ? 'Изменить задание' : 'Добавить задание' }}</h2>
+      </div>
+      <button type="button" class="icon-btn" aria-label="Закрыть" (click)="closed.emit()">
+        &#10005;
+      </button>
+    </header>
+
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <label class="field">
+        <span class="field__label">Предмет</span>
+        <input
+          type="text"
+          formControlName="subject"
+          list="homework-subject-options"
+          placeholder="Алгебра"
+          maxlength="40"
+          autocomplete="off"
+          [class.input--error]="showError('subject')"
+        />
+        <datalist id="homework-subject-options">
+          @for (subject of subjects(); track subject) {
+            <option [value]="subject"></option>
+          }
+        </datalist>
+        @if (showError('subject')) {
+          <span class="field__error">Укажи предмет</span>
+        }
+      </label>
+
+      <label class="field">
+        <span class="field__label">Что задали</span>
+        <textarea
+          #titleInput
+          formControlName="title"
+          rows="3"
+          placeholder="Например, № 421, 422 из учебника"
+          maxlength="120"
+          [class.input--error]="showError('title')"
+        ></textarea>
+        @if (showError('title')) {
+          <span class="field__error">Напиши задание (минимум 2 символа)</span>
+        }
+      </label>
+
+      <label class="field">
+        <span class="field__label">Сдать до</span>
+        <input type="date" formControlName="dueDate" [class.input--error]="showError('dueDate')" />
+        @if (showError('dueDate')) {
+          <span class="field__error">Выбери дату</span>
+        }
+      </label>
+
+      <footer class="dialog__footer">
+        <button type="button" class="btn btn--ghost" (click)="closed.emit()">Отмена</button>
+        <button type="submit" class="btn btn--primary" [disabled]="form.invalid">
+          {{ isEditing() ? 'Сохранить' : 'Добавить' }}
+        </button>
+      </footer>
+    </form>
+  </section>
+</div>

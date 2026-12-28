@@ -1,0 +1,113 @@
+<section class="page">
+  <header class="page-head">
+    <div>
+      <p class="eyebrow">Школьный органайзер</p>
+      <h1>Домашние задания</h1>
+    </div>
+    @if (!telegram.available) {
+      <button type="button" class="btn btn--primary" (click)="openCreate()">+ Задание</button>
+    }
+  </header>
+
+  <div class="card progress-card">
+    <div class="progress-card__info">
+      <span>Выполнено {{ stats().done }} из {{ stats().total }}</span>
+      <strong>{{ stats().progress }}%</strong>
+    </div>
+    <div
+      class="progress"
+      role="progressbar"
+      aria-label="Прогресс по заданиям"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      [attr.aria-valuenow]="stats().progress"
+    >
+      <div class="progress__bar" [style.width.%]="stats().progress"></div>
+    </div>
+  </div>
+
+  <div class="filters" role="group" aria-label="Фильтр заданий">
+    <button type="button" class="chip" [class.chip--active]="filter() === 'all'" (click)="setFilter('all')">
+      Все ({{ stats().total }})
+    </button>
+    <button type="button" class="chip" [class.chip--active]="filter() === 'active'" (click)="setFilter('active')">
+      Активные ({{ stats().active }})
+    </button>
+    <button type="button" class="chip" [class.chip--active]="filter() === 'done'" (click)="setFilter('done')">
+      Готово ({{ stats().done }})
+    </button>
+  </div>
+
+  @if (items().length) {
+    <ul class="hw-list">
+      @for (item of items(); track item.id) {
+        <li class="card hw" [class.hw--done]="item.done" [class.hw--overdue]="!item.done && item.dueDate < todayIso">
+          <button
+            type="button"
+            class="hw__check"
+            [class.hw__check--on]="item.done"
+            [attr.aria-label]="item.done ? 'Отметить невыполненным' : 'Отметить выполненным'"
+            [attr.aria-pressed]="item.done"
+            (click)="toggle(item)"
+          >
+            @if (item.done) {
+              <span aria-hidden="true">&#10003;</span>
+            }
+          </button>
+
+          <div class="hw__body">
+            <span class="hw__subject">{{ item.subject }}</span>
+            <strong class="hw__title">{{ item.title }}</strong>
+            <span class="hw__due" [class.hw__due--overdue]="!item.done && item.dueDate < todayIso">
+              @if (!item.done && item.dueDate < todayIso) {
+                Просрочено · {{ formatShortDate(item.dueDate) }}
+              } @else {
+                {{ dueLabel(item.dueDate, todayIso) }}
+              }
+            </span>
+          </div>
+
+          <div class="hw__actions">
+            <button
+              type="button"
+              class="icon-btn"
+              aria-label="Редактировать задание"
+              (click)="openEdit(item)"
+            >
+              &#9998;
+            </button>
+            <button
+              type="button"
+              class="icon-btn icon-btn--danger"
+              aria-label="Удалить задание"
+              (click)="remove(item)"
+            >
+              &#10005;
+            </button>
+          </div>
+        </li>
+      }
+    </ul>
+  } @else {
+    <div class="card empty-card">
+      <p class="empty">
+        @if (filter() === 'all') {
+          Заданий пока нет — добавь первое.
+        } @else if (filter() === 'active') {
+          Активных заданий нет.
+        } @else {
+          Выполненных заданий пока нет.
+        }
+      </p>
+    </div>
+  }
+</section>
+
+@if (modalOpen()) {
+  <app-homework-form
+    [homework]="editing()"
+    [subjects]="subjects"
+    (saved)="save($event)"
+    (closed)="closeModal()"
+  />
+}

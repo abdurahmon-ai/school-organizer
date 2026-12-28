@@ -1,0 +1,93 @@
+<section class="page">
+  <header class="hello">
+    <p class="eyebrow">{{ dateTitle }}</p>
+    <h1>Привет, {{ greeting() }}!</h1>
+    <p class="hint">
+      @if (todayKey) {
+        {{ dayLabel }} — расписание и задания на сегодня
+      } @else {
+        Сегодня выходной — отдыхай!
+      }
+    </p>
+  </header>
+
+  <div class="stats">
+    <div class="stat">
+      <strong>{{ school.stats().active }}</strong>
+      <span>активных</span>
+    </div>
+    <div class="stat">
+      <strong>{{ school.stats().dueToday }}</strong>
+      <span>на сегодня</span>
+    </div>
+    <div class="stat stat--danger">
+      <strong>{{ school.stats().overdue }}</strong>
+      <span>просрочено</span>
+    </div>
+    <div class="stat stat--ok">
+      <strong>{{ school.stats().done }}</strong>
+      <span>сделано</span>
+    </div>
+  </div>
+
+  <article class="card">
+    <header class="card__head">
+      <h2>Уроки сегодня</h2>
+      <a class="card__link" routerLink="/schedule">Расписание</a>
+    </header>
+
+    @if (todayLessons().length) {
+      <ul class="lesson-list">
+        @for (lesson of todayLessons(); track lesson.id) {
+          <li class="lesson">
+            <span class="lesson__num">{{ lesson.slot }}</span>
+            <div class="lesson__info">
+              <strong>{{ lesson.subject }}</strong>
+              @if (lesson.room) {
+                <span class="hint">каб. {{ lesson.room }}</span>
+              }
+            </div>
+            <span class="lesson__time">{{ lesson.bell.start }}–{{ lesson.bell.end }}</span>
+          </li>
+        }
+      </ul>
+    } @else if (todayKey) {
+      <p class="empty">На сегодня уроков нет.</p>
+    } @else {
+      <p class="empty">Сегодня выходной — уроков нет.</p>
+    }
+  </article>
+
+  <article class="card">
+    <header class="card__head">
+      <h2>Домашние задания</h2>
+      <a class="card__link" routerLink="/homework">Все задания</a>
+    </header>
+
+    @if (dueToday().length) {
+      <ul class="hw-list">
+        @for (item of dueToday(); track item.id) {
+          <li class="hw" [class.hw--overdue]="item.dueDate < todayIso">
+            <button
+              type="button"
+              class="hw__check"
+              [attr.aria-label]="'Отметить «' + item.title + '» выполненным'"
+              (click)="toggle(item.id)"
+            >
+              ✓
+            </button>
+            <div class="hw__body">
+              <span class="hw__subject">{{ item.subject }}</span>
+              <strong class="hw__title">{{ item.title }}</strong>
+            </div>
+            <span class="hw__due" [class.hw__due--overdue]="item.dueDate < todayIso">
+              {{ dueLabel(item.dueDate, todayIso) }}
+            </span>
+          </li>
+        }
+      </ul>
+    } @else {
+      <p class="empty">На сегодня заданий нет.</p>
+    }
+  </article>
+</section>
